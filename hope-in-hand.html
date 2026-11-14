@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hope in Hand — Youth-led meals &amp; care kits for neighbors experiencing homelessness</title>
+<meta name="description" content="Hope in Hand is a youth-led initiative in Cedar Rapids, Iowa making 150+ meals and hygiene kits every month for local shelters.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f1e7;--surface:#fffaf2;--ink:#0e2a47;--muted:#4a5d70;--teal:#0f5a6b;--teal-d:#0a4553;--red:#e4472f;--line:#e3d6c3;--on-teal:#f8f1e7;
+--h:"Barlow Condensed","Oswald","Arial Narrow",Impact,sans-serif;--b:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--s:"Caveat","Segoe Script",cursive;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1b2b;--surface:#102a3f;--ink:#f3ebdd;--muted:#a9b8c6;--teal:#2a8da3;--teal-d:#0c3a49;--red:#ff6a4f;--line:#1f3b52;--on-teal:#f3ebdd;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1b2b;--surface:#102a3f;--ink:#f3ebdd;--muted:#a9b8c6;--teal:#2a8da3;--teal-d:#0c3a49;--red:#ff6a4f;--line:#1f3b52;--on-teal:#f3ebdd;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px);height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--b);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+img,svg{max-width:100%}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--h);text-transform:uppercase;line-height:.95;margin:0;letter-spacing:.01em}
+h2{font-size:clamp(2.4rem,6vw,3.8rem);font-weight:800}
+h3{font-size:1.55rem;font-weight:700;line-height:1.05}
+.eyebrow{font:700 .85rem var(--b);letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:999px;font:600 1rem var(--b);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(14,42,71,.18)}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:#cf3a24}
+.btn-line{border-color:var(--teal);color:var(--teal);background:transparent}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+/* nav */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font:800 1.7rem var(--h);text-transform:uppercase;text-decoration:none;color:var(--red);letter-spacing:.02em}
+.logo small{font-size:1rem;color:var(--ink);margin:0 3px}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;align-items:center}
+nav a{text-decoration:none;font-weight:500;font-size:.95rem;color:var(--muted)}nav a:hover{color:var(--ink)}
+nav .btn{padding:9px 20px;color:#fff;font-size:.9rem}
+@media(max-width:760px){nav li:not(:last-child){display:none}}
+/* hero */
+.hero{padding:72px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(4.2rem,17vw,11.5rem);font-weight:800;color:var(--red);letter-spacing:-.005em}
+.hero h1 small{font-size:.38em;color:var(--teal);margin:0 .12em;vertical-align:.18em}
+.tag{font:600 clamp(1.6rem,4vw,2.4rem) var(--s);color:var(--teal);margin:6px 0 18px}
+.lead{font-size:clamp(1.1rem,2.2vw,1.35rem);max-width:640px;color:var(--muted);margin:0 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+/* stat band */
+.band{background:var(--teal-d);color:var(--on-teal);border-radius:28px;margin:40px 0 0;padding:44px 32px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;text-align:center}
+.band b{display:block;font:800 clamp(3rem,8vw,5.2rem) var(--h);color:#ff8a72;line-height:1}
+.band span{font-size:.98rem;opacity:.9}
+@media(max-width:700px){.band{grid-template-columns:1fr;padding:34px 20px}}
+section{padding:92px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:1fr;gap:28px}section{padding:68px 0}}
+.two p{margin:0 0 16px;color:var(--muted)}
+.big{font:700 clamp(1.5rem,3vw,2rem)/1.25 var(--b);color:var(--ink)!important}
+/* goals */
+.goals{background:var(--surface);border-block:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:40px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:28px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(14,42,71,.12)}
+.card .ic{width:52px;height:52px;border-radius:14px;background:var(--teal);color:var(--on-teal);display:grid;place-items:center;margin-bottom:18px}
+.card .ic svg{width:28px;height:28px}
+.card p{margin:10px 0 0;color:var(--muted);font-size:.98rem}
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+@media(max-width:800px){.steps{grid-template-columns:1fr}}
+.step{position:relative;padding:30px 26px 26px;border-top:4px solid var(--red);background:var(--surface);border-radius:0 0 18px 18px}
+.step::before{counter-increment:s;content:"0" counter(s);font:800 3.2rem var(--h);color:var(--teal);opacity:.35;position:absolute;right:20px;top:6px}
+.step p{margin:8px 0 0;color:var(--muted);font-size:.97rem}
+/* get involved */
+.join{background:var(--teal-d);color:var(--on-teal);border-radius:32px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
+@media(max-width:860px){.join{padding:34px 22px;grid-template-columns:1fr;gap:30px}}
+.join .eyebrow{color:#ff8a72}.join p{opacity:.9}
+.join ul{padding:0;margin:20px 0 0;list-style:none;display:grid;gap:12px}
+.join li{display:flex;gap:12px}.join li::before{content:"♥";color:#ff8a72}
+form{display:grid;gap:14px}
+label{font-size:.85rem;font-weight:600;display:grid;gap:6px}
+input,select,textarea{font:inherit;padding:13px 15px;border-radius:12px;border:1.5px solid transparent;background:#fffaf2;color:#0e2a47;width:100%}
+textarea{min-height:90px;resize:vertical}
+.fine{font-size:.82rem;opacity:.75;margin:0}
+/* donate */
+.donate{text-align:center;max-width:720px;margin:0 auto}
+.donate p{color:var(--muted)}
+.zelle{display:inline-block;margin:10px 0 24px;padding:22px 34px;background:var(--surface);border:2px dashed var(--teal);border-radius:20px}
+.zelle b{font:800 1.9rem var(--h);color:var(--teal);text-transform:uppercase}
+.contact{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 30px;margin-top:20px;font-weight:500}
+footer{background:var(--teal-d);color:var(--on-teal);text-align:center;padding:44px 24px calc(44px + env(safe-area-inset-bottom,0px))}
+footer .s{font:600 2rem var(--s)}footer small{opacity:.7}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#top">Hope<small>in</small>Hand</a>
+<nav><ul><li><a href="#mission">Mission</a></li><li><a href="#how">How it works</a></li><li><a href="#story">Our story</a></li><li><a href="#donate">Donate</a></li><li><a class="btn btn-red" href="#get-involved">Get involved</a></li></ul></nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<p class="eyebrow">Youth-led initiative · Cedar Rapids, Iowa</p>
+<h1>Hope<small>in</small>Hand</h1>
+<p class="tag">Small hands. Big hearts. Lasting impact. ♥</p>
+<p class="lead">We’re students making nourishing meals and care kits for neighbors experiencing homelessness — and building the next generation of compassionate leaders along the way.</p>
+<div class="cta"><a class="btn btn-red" href="#get-involved">Join our team</a><a class="btn btn-line" href="#donate">Support the mission</a></div>
+<div class="band reveal">
+<div><b data-n="150" data-plus="1">150+</b><span>meals &amp; kits made every month</span></div>
+<div><b data-n="2754">2,754</b><span>meals made so far</span></div>
+<div><b data-n="2025" data-raw="1">2025</b><span>year we launched, student-powered</span></div>
+</div>
+</div></div>
+
+<section id="mission" class="goals"><div class="wrap">
+<p class="eyebrow">Our goals</p><h2>What we’re here to do</h2>
+<div class="grid">
+<div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.7 6 5.5"/></svg></div><h3>Mobilize youth</h3><p>Volunteers engage in direct community service and address local needs through meaningful action.</p></div>
+<div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 11h18M12 17s-3-1.8-3-3.6A1.7 1.7 0 0 1 12 12.6a1.7 1.7 0 0 1 3 .8C15 15.2 12 17 12 17z"/></svg></div><h3>Care with dignity</h3><p>Consistent, high-quality meals and hygiene kits for those experiencing homelessness — with compassion.</p></div>
+<div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12l5-4 4 2 4-2 7 5-6 6-3-2-2 2z"/></svg></div><h3>Build partnerships</h3><p>Work with shelters, community organizations, and healthcare providers to strengthen our collective impact.</p></div>
+<div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="8" cy="7" r="3.2"/><path d="M2 20c0-3.5 2.5-6 6-6M17 12l1.8 3.7 4 .5-3 2.8.8 4L17 21l-3.600 2 .8-4-3-2.800 4-.5z" transform="translate(-1 -3)"/></svg></div><h3>Empower youth</h3><p>Develop leadership, empathy, and a lasting commitment to service and social responsibility.</p></div>
+</div></div></section>
+
+<section id="how"><div class="wrap">
+<p class="eyebrow">How it works</p><h2>From our hands to theirs</h2>
+<div class="steps">
+<div class="step reveal"><h3>Prepare</h3><p>Student volunteers thoughtfully organize and prepare nourishing meals and essential care kits.</p></div>
+<div class="step reveal"><h3>Deliver</h3><p>Every package goes to local shelters and outreach programs that serve people experiencing homelessness.</p></div>
+<div class="step reveal"><h3>Connect</h3><p>Beyond meeting immediate needs, we build relationships and restore hope, so everyone feels seen, valued, and supported.</p></div>
+</div></div></section>
+
+<section id="story" class="goals"><div class="wrap two">
+<div><p class="eyebrow">Our story</p><h2>Service with purpose</h2></div>
+<div>
+<p class="big">Before Hope in Hand launched in 2025, a small group of youth leaders saw a critical gap in consistent support for people experiencing homelessness.</p>
+<p>What began as a simple idea among passionate changemakers has grown into a youth-driven initiative, uniting volunteers, partners, and supporters in a shared vision.</p>
+<p>Today we’re building sustainable systems of giving that restore dignity, inspire hope, and strengthen long-term community resilience — while empowering young people to make a tangible difference and grow into lifelong leaders.</p>
+</div></div></section>
+
+<section id="get-involved"><div class="wrap"><div class="join reveal">
+<div><p class="eyebrow">Get involved</p><h2>Make a difference with us</h2>
+<p style="margin-top:18px">No experience needed — just heart. Whether you’re a student, a community organization, or a shelter looking for support, we’d love to hear from you.</p>
+<ul><li>Pack meals and care kits with our student team</li><li>Start a Hope in Hand chapter at your school</li><li>Partner with us as a shelter, business, or organization</li></ul></div>
+<form id="f">
+<label>Your name<input id="n" required autocomplete="name"></label>
+<label>Email<input id="e" type="email" required autocomplete="email"></label>
+<label>I’m interested in…<select id="i"><option>Volunteering</option><option>Starting a chapter at my school</option><option>Partnering with Hope in Hand</option><option>Something else</option></select></label>
+<label>Message (optional)<textarea id="m"></textarea></label>
+<button class="btn btn-red" type="submit">Send my interest</button>
+<p class="fine">This opens your email app with a message to our team.</p>
+</form></div></div></section>
+
+<section id="donate" style="padding-top:20px"><div class="wrap donate reveal">
+<p class="eyebrow">Support the mission</p><h2>Every gift becomes a meal</h2>
+<p style="margin-top:18px">Donations go directly toward food and hygiene supplies for the people we serve. Give via Zelle — email us and we’ll send the details right away.</p>
+<div class="zelle"><b>Donations via Zelle</b><br><a href="mailto:hopeinhandcr@gmail.com?subject=Zelle%20donation%20details">Request Zelle details</a></div>
+<div class="contact"><a href="mailto:hopeinhandcr@gmail.com">✉ hopeinhandcr@gmail.com</a><a href="https://instagram.com/hope.inhand" rel="noopener">◎ @hope.inhand</a><span>⌂ Cedar Rapids, Iowa</span></div>
+</div></section>
+</main>
+
+<footer><div class="s">Together, we can make a difference.</div><p><small>© 2026 Hope in Hand · Making a difference, one act at a time.</small></p></footer>
+
+<script>
+(function(){
+var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target);if(x.target.classList.contains("band"))count()}})},{threshold:.2}):null;
+document.querySelectorAll(".reveal").forEach(function(el){io?io.observe(el):el.classList.add("in")});
+function count(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+document.querySelectorAll("[data-n]").forEach(function(el){var t=+el.dataset.n,p=el.dataset.plus?"+":"",raw=el.dataset.raw,s=performance.now();
+(function f(now){var k=Math.min((now-s)/1400,1),v=Math.round(t*(1-Math.pow(1-k,3)));el.textContent=(raw?v:v.toLocaleString("en-US"))+p;if(k<1)requestAnimationFrame(f)})(s)})}
+document.getElementById("f").addEventListener("submit",function(ev){ev.preventDefault();
+var g=function(i){return document.getElementById(i).value};
+var body="Name: "+g("n")+"\nEmail: "+g("e")+"\nInterested in: "+g("i")+"\n\n"+g("m");
+location.href="mailto:hopeinhandcr@gmail.com?subject="+encodeURIComponent("Hope in Hand — "+g("i"))+"&body="+encodeURIComponent(body)});
+})();
+</script>
+</body>
+</html>
